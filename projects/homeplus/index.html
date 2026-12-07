@@ -14,7 +14,7 @@
   <p class="paper-affiliations">Architectural Robotics Lab · Cornell University</p>
   <p class="research-scope">NERC 2025 poster & extended abstract · Current prototype development</p>
   <p class="research-scope"><a href="../long-term-design/index.html">Seventeen Years in the Making ↗</a> examines the history of the same home+ research program.</p>
-  <div class="paper-resources"><a href="#video">▶ Video</a><a href="#photos">Photos</a><a href="https://github.com/Yibing-L/homeplus_robot_workspace">↗ Code</a><a href="#system">System overview</a><a href="../../publications/index.html#homeplus">Citation</a></div>
+  <div class="paper-resources"><a href="#video">▶ Video</a><a href="#operator-console">Operator console</a><a href="#photos">Photos</a><a href="https://github.com/Yibing-L/homeplus_robot_workspace">↗ Code</a><a href="#system">System overview</a><a href="../../publications/index.html#homeplus">Citation</a></div>
 </section>
 
 <figure class="paper-teaser paper-wrap"><img src="../../assets/homeplus/homeplus-cup-interaction.webp" alt="A seated person holding a cup beside the home+ robot’s gripper" width="1800" height="1200"><figcaption>home+ in a posed illustration of household assistance. The photograph shows an intended interaction, rather than a user-study session.</figcaption></figure>
@@ -22,6 +22,24 @@
 <section class="paper-section" id="overview"><h2>Overview</h2><p class="paper-summary">How can a robotic furnishing translate a person’s gesture into useful physical assistance?</p><p>home+ investigates gesture-controlled assistance for people with upper-limb mobility limitations. The project connects accessible interaction with RGB-D perception, mobile manipulation, and feedback-based embedded control in a robotic furnishing designed for everyday environments.</p><p>My work integrates the software and hardware needed to move from task-level intent to robot action: robot modeling, temporal gesture recognition, target localization, collision-aware planning, and measured execution feedback. The prototype is an ongoing research platform for studying the relationship between human intent, environmental context, and physical assistance.</p></section>
 
 <section class="paper-section paper-wide" id="video"><h2>Autonomous cup-pickup demonstration</h2><figure class="paper-figure paper-video"><video controls playsinline preload="metadata" poster="../../assets/homeplus/homeplus-cup-pickup-poster.jpg" aria-label="home+ cup-pickup demonstration"><source src="../../assets/homeplus/homeplus-cup-pickup.mp4" type="video/mp4"><p>Your browser does not support embedded video. <a href="../../assets/homeplus/homeplus-cup-pickup.mp4">Download the demonstration.</a></p></video><figcaption>A recorded prototype demonstration: home+ approaches, grasps, and raises a red mug at a countertop. The clip is approximately 49 seconds.</figcaption></figure><p class="paper-note">This video documents a prototype demonstration. Systematic task evaluation and studies with intended users remain ongoing.</p></section>
+
+<section class="paper-section paper-wide" id="operator-console">
+  <h2>Operator console</h2>
+  <figure class="paper-figure">
+    <button type="button" class="photo-open" data-photo="../../assets/homeplus/homeplus-console-plan.png" data-caption="The simulated planning scene shows the robot model, the cup and table, and the occupancy map used for collision checking." aria-label="Enlarge the home+ 3D planning view">
+      <img src="../../assets/homeplus/homeplus-console-plan.png" alt="Home+ console in simulation with the robot model, cup, table, and an occupancy map in the 3D planning view" width="2559" height="1392" loading="lazy">
+      <span>Enlarge</span>
+    </button>
+    <figcaption>The simulated planning scene shows the robot model, the cup and table, and the occupancy map used for collision checking.</figcaption>
+  </figure>
+  <figure class="paper-figure">
+    <button type="button" class="photo-open" data-photo="../../assets/homeplus/homeplus-console-cameras.png" data-caption="Simulated camera feeds display the detector overlay, color and depth images, and recent 3D target estimates." aria-label="Enlarge the home+ camera view">
+      <img src="../../assets/homeplus/homeplus-console-cameras.png" alt="Home+ console in simulation with four camera views and a panel of recent 3D target detections" width="2557" height="1377" loading="lazy">
+      <span>Enlarge</span>
+    </button>
+    <figcaption>Simulated camera feeds display the detector overlay, color and depth images, and recent 3D target estimates.</figcaption>
+  </figure>
+</section>
 
 <section class="paper-section" id="system"><h2>System overview</h2><ol class="paper-steps"><li><h3>Interpret intent</h3><p>MediaPipe hand and arm landmarks and temporal Attention-BiLSTM inference connect motion features to task-level commands.</p></li><li><h3>Ground and plan</h3><p>RGB-D observations, MolmoPoint/SAM2 target localization, and TF2 transforms supply 3D targets for MoveIt 2 and collision-aware planning.</p></li><li><h3>Execute with feedback</h3><p>Timestamped trajectories connect the host to Arduino control, with encoder feedback, protocol validation, and completion checks.</p></li></ol></section>
 
