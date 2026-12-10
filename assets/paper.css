@@ -206,6 +206,8 @@ video.paper-video { background: #14221b; }
 .paper-note h3 { font-size: 16px; margin-top: 0; }
 .paper-figure { margin-block: 26px 30px; min-width: 0; }
 .paper-figure > img { background: #f3f5f1; }
+#gestures .photo-open img { max-height: none; object-fit: contain; }
+#gestures .paper-figure:last-child { max-width: 720px; margin-inline: auto; }
 .diagram-figure > img { object-fit: contain; background: #fff; }
 .diagram-figure { padding: 0; }
 .paper-grid,
